@@ -4,18 +4,45 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Digital Marketing Learning System</title>
+
 <style>
 body {font-family: Arial, sans-serif; margin:0; background:#f4f6f9;}
 header {background:#1e3a8a; color:white; padding:30px; text-align:center;}
 nav {background:#2563eb; padding:15px; text-align:center;}
-nav button {background:white; border:none; padding:10px 15px; margin:5px; border-radius:5px; cursor:pointer;}
+nav button {
+  background:white;
+  border:none;
+  padding:10px 20px;
+  margin:5px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+}
 section {display:none; padding:40px;}
 .active {display:block;}
-.card {background:white; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1);}
-button.quiz {background:#2563eb; color:white; border:none; padding:10px 15px; border-radius:5px; cursor:pointer;}
-footer {background:#1e3a8a; color:white; text-align:center; padding:15px;}
+.card {
+  background:white;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+button.quiz {
+  background:#2563eb;
+  color:white;
+  border:none;
+  padding:10px 15px;
+  border-radius:6px;
+  cursor:pointer;
+}
+footer {
+  background:#1e3a8a;
+  color:white;
+  text-align:center;
+  padding:15px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -39,11 +66,12 @@ footer {background:#1e3a8a; color:white; text-align:center; padding:15px;}
 
 <section id="lesson1">
 <div class="card">
-<h2>บทที่ 1 พื้นฐานการตลาดดิจิทัล</h2>
-<p>การตลาดดิจิทัล คือ การใช้สื่อออนไลน์ในการประชาสัมพันธ์สินค้าและบริการ</p>
+<h2>บทที่ 1 ความรู้พื้นฐาน Digital Marketing</h2>
+<p>Digital Marketing คือ การทำการตลาดผ่านช่องทางดิจิทัล เช่น เว็บไซต์ โซเชียลมีเดีย และเสิร์ชเอนจิน</p>
 <ul>
+<li>SEO (Search Engine Optimization)</li>
 <li>Social Media Marketing</li>
-<li>SEO</li>
+<li>Email Marketing</li>
 <li>Content Marketing</li>
 </ul>
 </div>
@@ -51,38 +79,52 @@ footer {background:#1e3a8a; color:white; text-align:center; padding:15px;}
 
 <section id="lesson2">
 <div class="card">
-<h2>บทที่ 2 กลยุทธ์ออนไลน์</h2>
-<p>การวิเคราะห์กลุ่มเป้าหมายและกำหนด KPI เป็นสิ่งสำคัญในการทำการตลาดออนไลน์</p>
+<h2>บทที่ 2 เครื่องมือการตลาดดิจิทัล</h2>
+<p>เครื่องมือที่นิยมใช้ในการทำ Digital Marketing ได้แก่:</p>
+<ul>
+<li>Facebook Ads</li>
+<li>Google Ads</li>
+<li>LINE OA</li>
+<li>Google Analytics</li>
+</ul>
 </div>
 </section>
 
 <section id="quiz">
 <div class="card">
 <h2>แบบทดสอบ</h2>
-<p>1. SEO มีวัตถุประสงค์เพื่ออะไร?</p>
-<input type="radio" name="q1" value="0"> ทำเว็บไซต์ให้สวย<br>
-<input type="radio" name="q1" value="1"> ทำให้เว็บไซต์ติดอันดับใน Google<br><br>
+
+<p>1. SEO ย่อมาจากอะไร?</p>
+<input type="radio" name="q1" value="a"> Search Engine Optimization<br>
+<input type="radio" name="q1" value="b"> Social Engagement Option<br><br>
+
+<p>2. เครื่องมือใดใช้วิเคราะห์ข้อมูลเว็บไซต์?</p>
+<input type="radio" name="q2" value="a"> Google Analytics<br>
+<input type="radio" name="q2" value="b"> Facebook Messenger<br><br>
 
 <button class="quiz" onclick="checkScore()">ส่งคำตอบ</button>
+
 <p id="result"></p>
+
 </div>
 </section>
 
 <footer>
-<p>© 2026 Digital Marketing Learning System</p>
+© 2026 Digital Marketing Learning System
 </footer>
 
 <script>
 function showSection(id){
-    document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
-    document.getElementById(id).classList.add("active");
+  document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
 }
 
 function checkScore(){
-    let score = 0;
-    let answer = document.querySelector('input[name="q1"]:checked');
-    if(answer && answer.value == "1"){ score = 1; }
-    document.getElementById("result").innerHTML = "คะแนนของคุณ: " + score + " / 1";
+  let score = 0;
+  if(document.querySelector('input[name="q1"]:checked')?.value === "a") score++;
+  if(document.querySelector('input[name="q2"]:checked')?.value === "a") score++;
+
+  document.getElementById("result").innerHTML = "คุณได้คะแนน " + score + " / 2";
 }
 </script>
 
