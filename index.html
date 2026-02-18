@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Marketing Learning System</title>
+<style>
+body {font-family: Arial, sans-serif; margin:0; background:#f4f6f9;}
+header {background:#1e3a8a; color:white; padding:30px; text-align:center;}
+nav {background:#2563eb; padding:15px; text-align:center;}
+nav button {background:white; border:none; padding:10px 15px; margin:5px; border-radius:5px; cursor:pointer;}
+section {display:none; padding:40px;}
+.active {display:block;}
+.card {background:white; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1);}
+button.quiz {background:#2563eb; color:white; border:none; padding:10px 15px; border-radius:5px; cursor:pointer;}
+footer {background:#1e3a8a; color:white; text-align:center; padding:15px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>ระบบการเรียนออนไลน์</h1>
+<h2>การตลาดดิจิทัล (Digital Marketing)</h2>
+</header>
+
+<nav>
+<button onclick="showSection('home')">หน้าแรก</button>
+<button onclick="showSection('lesson1')">บทที่ 1</button>
+<button onclick="showSection('lesson2')">บทที่ 2</button>
+<button onclick="showSection('quiz')">แบบทดสอบ</button>
+</nav>
+
+<section id="home" class="active">
+<div class="card">
+<h2>ยินดีต้อนรับ</h2>
+<p>เว็บไซต์นี้จัดทำขึ้นเพื่อการเรียนการสอนออนไลน์ เรื่องการตลาดดิจิทัล ผู้เรียนสามารถศึกษาเนื้อหาและทำแบบทดสอบได้ทันที</p>
+</div>
+</section>
+
+<section id="lesson1">
+<div class="card">
+<h2>บทที่ 1 พื้นฐานการตลาดดิจิทัล</h2>
+<p>การตลาดดิจิทัล คือ การใช้สื่อออนไลน์ในการประชาสัมพันธ์สินค้าและบริการ</p>
+<ul>
+<li>Social Media Marketing</li>
+<li>SEO</li>
+<li>Content Marketing</li>
+</ul>
+</div>
+</section>
+
+<section id="lesson2">
+<div class="card">
+<h2>บทที่ 2 กลยุทธ์ออนไลน์</h2>
+<p>การวิเคราะห์กลุ่มเป้าหมายและกำหนด KPI เป็นสิ่งสำคัญในการทำการตลาดออนไลน์</p>
+</div>
+</section>
+
+<section id="quiz">
+<div class="card">
+<h2>แบบทดสอบ</h2>
+<p>1. SEO มีวัตถุประสงค์เพื่ออะไร?</p>
+<input type="radio" name="q1" value="0"> ทำเว็บไซต์ให้สวย<br>
+<input type="radio" name="q1" value="1"> ทำให้เว็บไซต์ติดอันดับใน Google<br><br>
+
+<button class="quiz" onclick="checkScore()">ส่งคำตอบ</button>
+<p id="result"></p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Digital Marketing Learning System</p>
+</footer>
+
+<script>
+function showSection(id){
+    document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function checkScore(){
+    let score = 0;
+    let answer = document.querySelector('input[name="q1"]:checked');
+    if(answer && answer.value == "1"){ score = 1; }
+    document.getElementById("result").innerHTML = "คะแนนของคุณ: " + score + " / 1";
+}
+</script>
+
+</body>
+</html>
