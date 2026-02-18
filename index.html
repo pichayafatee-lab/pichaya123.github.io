@@ -3,209 +3,196 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Digital Marketing Learning System</title>
+<title>Digital Marketing LMS</title>
 
 <style>
 body {font-family: Arial, sans-serif; margin:0; background:#f4f6f9;}
-header {background:#1e3a8a; color:white; padding:30px; text-align:center;}
-nav {background:#2563eb; padding:15px; text-align:center;}
+header {background:#1e3a8a; color:white; padding:20px; text-align:center;}
+nav {background:#2563eb; padding:10px; text-align:center; display:none;}
 nav button {
-  background:white;
-  border:none;
-  padding:10px 20px;
-  margin:5px;
-  border-radius:6px;
-  cursor:pointer;
-  font-weight:bold;
+  background:white; border:none; padding:8px 15px;
+  margin:5px; border-radius:5px; cursor:pointer;
 }
-section {display:none; padding:40px;}
+section {display:none; padding:30px;}
 .active {display:block;}
 .card {
-  background:white;
-  padding:25px;
-  border-radius:12px;
-  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  background:white; padding:20px;
+  border-radius:10px; box-shadow:0 3px 8px rgba(0,0,0,0.1);
 }
-button.quiz {
-  background:#2563eb;
-  color:white;
-  border:none;
-  padding:10px 15px;
-  border-radius:6px;
-  cursor:pointer;
-}
-footer {
-  background:#1e3a8a;
-  color:white;
-  text-align:center;
-  padding:15px;
-}
+input {padding:5px; margin:5px;}
+button {padding:8px 15px; border:none; border-radius:5px; cursor:pointer;}
+.primary {background:#2563eb; color:white;}
+.success {background:green; color:white;}
+.danger {color:red;}
+.correct {color:green;}
+footer {background:#1e3a8a; color:white; text-align:center; padding:10px;}
 </style>
 </head>
 
 <body>
 
 <header>
-<h1>ระบบการเรียนออนไลน์</h1>
-<h2>การตลาดดิจิทัล (Digital Marketing)</h2>
+<h2>ระบบการเรียนออนไลน์ การตลาดดิจิทัล</h2>
 </header>
 
-<nav>
-<button onclick="showSection('home')">หน้าแรก</button>
-<button onclick="showSection('lesson1')">บทที่ 1</button>
-<button onclick="showSection('lesson2')">บทที่ 2</button>
+<!-- LOGIN -->
+<section id="login" class="active">
+<div class="card">
+<h3>เข้าสู่ระบบ</h3>
+<input type="text" id="studentName" placeholder="ชื่อ-นามสกุล"><br>
+<input type="password" placeholder="รหัสผ่าน (ใส่อะไรก็ได้)"><br>
+<button class="primary" onclick="login()">เข้าสู่ระบบ</button>
+</div>
+</section>
+
+<!-- MENU -->
+<nav id="menu">
+<button onclick="showSection('lesson1')">บท1</button>
+<button onclick="showSection('lesson2')">บท2</button>
+<button onclick="showSection('lesson3')">บท3</button>
+<button onclick="showSection('lesson4')">บท4</button>
+<button onclick="showSection('lesson5')">บท5</button>
 <button onclick="showSection('quiz')">แบบทดสอบ</button>
+<button onclick="showSection('dashboard')">Dashboard</button>
 </nav>
 
-<section id="home" class="active">
-<div class="card">
-<h2>ยินดีต้อนรับ</h2>
-<p>เว็บไซต์นี้จัดทำขึ้นเพื่อการเรียนการสอนออนไลน์ เรื่องการตลาดดิจิทัล ผู้เรียนสามารถศึกษาเนื้อหาและทำแบบทดสอบได้ทันที</p>
-</div>
-</section>
+<!-- LESSONS -->
+<section id="lesson1"><div class="card">
+<h3>บทที่ 1 พื้นฐาน Digital Marketing</h3>
+<p>Digital Marketing คือการทำการตลาดผ่านสื่อดิจิทัล เช่น เว็บไซต์ Social Media และ Search Engine เพื่อเข้าถึงกลุ่มเป้าหมายอย่างแม่นยำ</p>
+</div></section>
 
-<section id="lesson1">
-<div class="card">
-<h2>บทที่ 1 ความรู้พื้นฐาน Digital Marketing</h2>
-<p>Digital Marketing คือ การทำการตลาดผ่านช่องทางดิจิทัล เช่น เว็บไซต์ โซเชียลมีเดีย และเสิร์ชเอนจิน</p>
-<ul>
-<li>SEO (Search Engine Optimization)</li>
-<li>Social Media Marketing</li>
-<li>Email Marketing</li>
-<li>Content Marketing</li>
-</ul>
-</div>
-</section>
+<section id="lesson2"><div class="card">
+<h3>บทที่ 2 เครื่องมือการตลาดออนไลน์</h3>
+<p>เครื่องมือสำคัญ ได้แก่ Facebook Ads, Google Ads, SEO, Email Marketing และ Analytics</p>
+</div></section>
 
+<section id="lesson3"><div class="card">
+<h3>บทที่ 3 การวางกลยุทธ์</h3>
+<p>วิเคราะห์กลุ่มเป้าหมาย กำหนด KPI และวางแผนงบประมาณโฆษณา</p>
+</div></section>
+
+<section id="lesson4"><div class="card">
+<h3>บทที่ 4 การสร้างคอนเทนต์</h3>
+<p>Content Marketing คือหัวใจของการสร้าง Brand Awareness และ Engagement</p>
+</div></section>
+
+<section id="lesson5"><div class="card">
+<h3>บทที่ 5 การวัดผลและ KPI</h3>
+<p>ตัวชี้วัดสำคัญ เช่น CTR, Conversion Rate, ROI และ Engagement Rate</p>
+</div></section>
+
+<!-- QUIZ -->
 <section id="quiz">
 <div class="card">
-<h2>แบบทดสอบ Digital Marketing (20 ข้อ)</h2>
-
-<form id="quizForm">
-
-<p>1. Digital Marketing คืออะไร?</p>
-<input type="radio" name="q1" value="a"> การตลาดผ่านสื่อดิจิทัล<br>
-<input type="radio" name="q1" value="b"> การขายหน้าร้าน<br><br>
-
-<p>2. SEO ย่อมาจากอะไร?</p>
-<input type="radio" name="q2" value="a"> Search Engine Optimization<br>
-<input type="radio" name="q2" value="b"> Social Engine Online<br><br>
-
-<p>3. แพลตฟอร์มใดเป็น Social Media?</p>
-<input type="radio" name="q3" value="a"> Facebook<br>
-<input type="radio" name="q3" value="b"> Microsoft Word<br><br>
-
-<p>4. Google Ads ใช้สำหรับอะไร?</p>
-<input type="radio" name="q4" value="a"> โฆษณาออนไลน์<br>
-<input type="radio" name="q4" value="b"> พิมพ์เอกสาร<br><br>
-
-<p>5. Content Marketing คืออะไร?</p>
-<input type="radio" name="q5" value="a"> การสร้างเนื้อหาเพื่อดึงดูดลูกค้า<br>
-<input type="radio" name="q5" value="b"> การลดราคา<br><br>
-
-<p>6. เครื่องมือวิเคราะห์เว็บไซต์คือ?</p>
-<input type="radio" name="q6" value="a"> Google Analytics<br>
-<input type="radio" name="q6" value="b"> Photoshop<br><br>
-
-<p>7. Email Marketing ใช้ทำอะไร?</p>
-<input type="radio" name="q7" value="a"> ส่งโปรโมชั่นผ่านอีเมล<br>
-<input type="radio" name="q7" value="b"> โทรหาลูกค้า<br><br>
-
-<p>8. คำว่า Engagement หมายถึง?</p>
-<input type="radio" name="q8" value="a"> การมีส่วนร่วมของผู้ชม<br>
-<input type="radio" name="q8" value="b"> การลาออก<br><br>
-
-<p>9. KPI คืออะไร?</p>
-<input type="radio" name="q9" value="a"> ตัวชี้วัดผลสำเร็จ<br>
-<input type="radio" name="q9" value="b"> โปรแกรมคอมพิวเตอร์<br><br>
-
-<p>10. Conversion หมายถึง?</p>
-<input type="radio" name="q10" value="a"> การเปลี่ยนผู้ชมเป็นลูกค้า<br>
-<input type="radio" name="q10" value="b"> การเปลี่ยนสีเว็บ<br><br>
-
-<p>11. Influencer คือ?</p>
-<input type="radio" name="q11" value="a"> ผู้มีอิทธิพลต่อผู้ติดตาม<br>
-<input type="radio" name="q11" value="b"> เจ้าของโรงงาน<br><br>
-
-<p>12. Hashtag ใช้เพื่อ?</p>
-<input type="radio" name="q12" value="a"> จัดหมวดหมู่เนื้อหา<br>
-<input type="radio" name="q12" value="b"> ปิดเว็บ<br><br>
-
-<p>13. Landing Page คือ?</p>
-<input type="radio" name="q13" value="a"> หน้าเว็บสำหรับปิดการขาย<br>
-<input type="radio" name="q13" value="b"> หน้าแรก Google<br><br>
-
-<p>14. Remarketing คือ?</p>
-<input type="radio" name="q14" value="a"> ยิงโฆษณาซ้ำหาคนเคยเข้าเว็บ<br>
-<input type="radio" name="q14" value="b"> เปลี่ยนชื่อสินค้า<br><br>
-
-<p>15. CTR ย่อมาจาก?</p>
-<input type="radio" name="q15" value="a"> Click Through Rate<br>
-<input type="radio" name="q15" value="b"> Customer Total Report<br><br>
-
-<p>16. Organic Traffic คือ?</p>
-<input type="radio" name="q16" value="a"> ผู้เข้าชมแบบไม่เสียเงินโฆษณา<br>
-<input type="radio" name="q16" value="b"> ลูกค้าหน้าร้าน<br><br>
-
-<p>17. Target Audience คือ?</p>
-<input type="radio" name="q17" value="a"> กลุ่มลูกค้าเป้าหมาย<br>
-<input type="radio" name="q17" value="b"> พนักงานบริษัท<br><br>
-
-<p>18. Funnel Marketing คือ?</p>
-<input type="radio" name="q18" value="a"> กระบวนการเปลี่ยนผู้สนใจเป็นลูกค้า<br>
-<input type="radio" name="q18" value="b"> เครื่องมือกรองน้ำ<br><br>
-
-<p>19. Social Proof คือ?</p>
-<input type="radio" name="q19" value="a"> รีวิวหรือหลักฐานทางสังคม<br>
-<input type="radio" name="q19" value="b"> ใบเสร็จ<br><br>
-
-<p>20. Brand Awareness คือ?</p>
-<input type="radio" name="q20" value="a"> การรับรู้แบรนด์ของลูกค้า<br>
-<input type="radio" name="q20" value="b"> การลดราคา<br><br>
-
-<button class="quiz" type="button" onclick="checkScore()">ส่งคำตอบ</button>
-<p id="result"></p>
-
-</form>
+<h3>แบบทดสอบ 20 ข้อ</h3>
+<form id="quizForm"></form>
+<button class="primary" onclick="submitQuiz()">ส่งคำตอบ</button>
+<div id="quizResult"></div>
 </div>
 </section>
 
-
-<section id="quiz">
+<!-- DASHBOARD -->
+<section id="dashboard">
 <div class="card">
-<h2>แบบทดสอบ</h2>
-
-<p>1. SEO ย่อมาจากอะไร?</p>
-<input type="radio" name="q1" value="a"> Search Engine Optimization<br>
-<input type="radio" name="q1" value="b"> Social Engagement Option<br><br>
-
-<p>2. เครื่องมือใดใช้วิเคราะห์ข้อมูลเว็บไซต์?</p>
-<input type="radio" name="q2" value="a"> Google Analytics<br>
-<input type="radio" name="q2" value="b"> Facebook Messenger<br><br>
-
-<button class="quiz" onclick="checkScore()">ส่งคำตอบ</button>
-
-<p id="result"></p>
-
+<h3>Dashboard</h3>
+<p id="dashName"></p>
+<p id="dashScore"></p>
+<p id="dashGrade"></p>
+<div id="certificate"></div>
 </div>
 </section>
 
-<footer>
-© 2026 Digital Marketing Learning System
-</footer>
+<footer>© 2026 Digital Marketing LMS</footer>
 
-function checkScore(){
-  let score = 0;
-  for(let i=1;i<=20;i++){
-    let answer = document.querySelector('input[name="q'+i+'"]:checked');
-    if(answer && answer.value === "a"){
-      score++;
-    }
+<script>
+let student = "";
+let score = 0;
+
+function login(){
+  student = document.getElementById("studentName").value;
+  if(student === ""){
+    alert("กรุณากรอกชื่อ");
+    return;
   }
-  document.getElementById("result").innerHTML = 
-    "คุณได้คะแนน " + score + " / 20";
+  document.getElementById("login").classList.remove("active");
+  document.getElementById("menu").style.display = "block";
+  showSection("lesson1");
 }
 
+function showSection(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+const questions = [
+"Digital Marketing คือการตลาดผ่านสื่อใด?",
+"SEO ย่อมาจากอะไร?",
+"Google Ads ใช้ทำอะไร?",
+"KPI คืออะไร?",
+"Conversion คืออะไร?",
+"Influencer คือใคร?",
+"Content Marketing คืออะไร?",
+"Organic Traffic คืออะไร?",
+"CTR ย่อมาจากอะไร?",
+"Brand Awareness คืออะไร?",
+"Hashtag ใช้ทำอะไร?",
+"Remarketing คืออะไร?",
+"Target Audience คือใคร?",
+"Email Marketing ใช้ทำอะไร?",
+"Analytics ใช้ทำอะไร?",
+"Landing Page คืออะไร?",
+"Engagement คืออะไร?",
+"Funnel Marketing คืออะไร?",
+"Social Proof คืออะไร?",
+"ROI คืออะไร?"
+];
+
+const answers = Array(20).fill("a");
+
+function loadQuiz(){
+  let form = document.getElementById("quizForm");
+  for(let i=0;i<20;i++){
+    form.innerHTML += `<p>${i+1}. ${questions[i]}</p>
+    <input type="radio" name="q${i}" value="a"> คำตอบที่ถูก<br>
+    <input type="radio" name="q${i}" value="b"> คำตอบที่ผิด<br><br>`;
+  }
+}
+loadQuiz();
+
+function submitQuiz(){
+  score = 0;
+  let resultHTML = "";
+  for(let i=0;i<20;i++){
+    let ans = document.querySelector(`input[name="q${i}"]:checked`);
+    if(ans && ans.value==="a"){
+      score++;
+      resultHTML += `<p class="correct">ข้อ ${i+1} ถูกต้อง</p>`;
+    }else{
+      resultHTML += `<p class="danger">ข้อ ${i+1} ผิด</p>`;
+    }
+  }
+  let percent = (score/20)*100;
+  let grade = percent>=80?"A":percent>=70?"B":percent>=60?"C":"F";
+
+  document.getElementById("quizResult").innerHTML =
+  `<h4>คะแนน ${score}/20 (${grade})</h4>` + resultHTML;
+
+  document.getElementById("dashName").innerText = "ชื่อผู้เรียน: " + student;
+  document.getElementById("dashScore").innerText = "คะแนน: " + score + "/20";
+  document.getElementById("dashGrade").innerText = "เกรด: " + grade;
+
+  if(grade!=="F"){
+    document.getElementById("certificate").innerHTML =
+    `<h3>🎓 ใบประกาศนียบัตร</h3>
+     <p>ขอมอบให้แก่ ${student}</p>
+     <p>ผ่านการอบรมหลักสูตร Digital Marketing</p>`;
+  }else{
+    document.getElementById("certificate").innerHTML =
+    "<p class='danger'>ไม่ผ่านเกณฑ์</p>";
+  }
+}
+</script>
 
 </body>
 </html>
